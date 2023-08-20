@@ -238,7 +238,11 @@ Where you can change $content with the content you want to execute in on slave m
 
 <br>
 
-# Some of the KML tags where you will need to replace with your own data or variables:
+# KML common tags:
+
+<br>
+
+Some of the KML tags where you will need to replace with your own data or variables
 
 ### KML main body
 
