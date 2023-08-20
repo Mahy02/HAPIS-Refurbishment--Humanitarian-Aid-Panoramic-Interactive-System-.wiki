@@ -10,7 +10,7 @@ I utilized MySQL as the foundation for the HAPIS database, and to achieve a cent
 
 # Setting up the database on any server using Docker
 
-## To set up the database on a server, you have to follow the following steps:
+To set up the database on a server, you have to follow the following steps:
 
 <br>
 
