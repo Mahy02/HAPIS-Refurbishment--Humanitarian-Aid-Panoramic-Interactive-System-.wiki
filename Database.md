@@ -23,6 +23,7 @@ I utilized MySQL as the foundation for the HAPIS database, and to achieve a cent
     * You can navigate to the flutter project where you will find a Docker folder in the root directory of the project that contains both of those files. You can copy paste them into your folder on your server.
 
 <br>
+<br>
 
 3. After this open the command prompt or your terminal and navigate to the folder that contains your 2 files (init.sql and dockerfile) and write the following commands:
 
@@ -30,7 +31,11 @@ I utilized MySQL as the foundation for the HAPIS database, and to achieve a cent
 docker build -t IMAGE_NAME .
 ```
 
-> This command builds a new image for you with mysql image and the sql db that was specified in the dockerfile. you can change IMAGE_NAME with any name you want for your image. For example:
+> This command builds a new image for you with mysql image and the sql db that was specified in the dockerfile. you can change IMAGE_NAME with any name you want for your image. 
+
+<br>
+
+> For example:
 
 ```bash
 docker build -t my-mysql-image .
@@ -46,12 +51,18 @@ docker run --name CONTAINER_NAME -p PORT_NUMBER:3306 -e MYSQL_ROOT_PASSWORD=YOUR
 
 > This command runs a docker container for you with the mysql image we created and with a (mysqlvol) volume to persist the data in the database, so data gets saved even if the container itself got deleted. 
 > You can change the CONTAINER_NAME with the name you want to give to the container, and PORT_NUMBER with the port number you want to connect to, and YOUR_PASSWORD_HERE with the mysql database password which you have to memorize for later use. You can also change VOLUME_NAME with the name you want to give for your volume. In IMAGE_NAME, write the image name you gave when you were building the image in the previous step.
+
+<br>
+
 > Example:
+
 ```bash
 docker run --name mysql-wvol -p 3306:3306 -e MYSQL_ROOT_PASSWORD=mysqlpass -d -v mysqlvol:/var/lib/mysql my-mysql-image
 ```
 
 <br>
+<br>
+
 
 4. The last step would be related to the flutter code. After you clone the repo, you can go the project directory where you will find a .env.example file. Fill it out with the necessary environment variables, and don't forget to change the filename to .env
 
